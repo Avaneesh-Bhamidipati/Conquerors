@@ -43,7 +43,7 @@ def game_resumed():
     game = states_before_pause["game"]
 #restarts the game
 def restart_game():
-    global still_playing, choosing_num_of_players, choosing_color_of_players, choosing_placement_of_players, conquer, stay, game, waiting_after_conquest, game_Paused, dict_of_players, current_player_index, game_over_messages, conquest_notice
+    global still_playing, hill_color, choosing_num_of_players, choosing_color_of_players, choosing_placement_of_players, conquer, stay, game, waiting_after_conquest, game_Paused, dict_of_players, current_player_index, game_over_messages, conquest_notice
     still_playing = True
     choosing_num_of_players = True
     choosing_color_of_players = False
@@ -57,6 +57,7 @@ def restart_game():
     current_player_index = 0
     game_over_messages = []
     conquest_notice = None
+    hill_color = (139, 69, 19)
 def check_win():
     global play_again, game, game_over_messages, numOfPlayers
     if all(dict_of_players[f"p{i + 1}"]["land"] == 0 for i in range(numOfPlayers) if i != current_player_index): #Checks to see if the player has conquered all other players, and shows that they won
